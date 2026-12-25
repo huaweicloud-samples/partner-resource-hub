@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="海外伙伴资源中心：汇集解决方案、Demo、迁移指导与工具的 Markdown 资源博客，助力伙伴高效拓展全球业务。" data-i18n-attr="content:index.metaDescription">
+  <meta name="theme-color" content="#c7000b">
+  <title data-i18n="index.title">海外伙伴资源中心 · Partner Resource Hub</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c7000b'/%3E%3Cpath d='M18 42V22h8l6 10 6-10h8v20h-7V32l-5 8h-4l-5-8v10z' fill='%23fff'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('prh-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="海外伙伴资源中心 首页" data-i18n-attr="aria-label:site.homeAria">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" role="img">
+            <rect width="40" height="40" rx="11" fill="currentColor"/>
+            <path d="M10 27V13h6l4 6.5 4-6.5h6v14h-4.5v-7.6L21.5 24h-3L14.5 19.4V27z" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Partner Resource Hub</strong>
+          <small data-i18n="site.subtitle">海外伙伴资源中心</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航" data-i18n-attr="aria-label:nav.mainAria">
+        <a href="#top" data-i18n="nav.home">首页</a>
+        <a href="#resources" data-i18n="nav.resources">资源中心</a>
+        <a href="#contribute" data-i18n="nav.contribute">参与共建</a>
+        <a class="nav-github" href="https://github.com/huaweicloud-samples/partner-resource-hub" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          GitHub
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="lang-btn" id="lang-toggle" type="button" aria-label="切换到英文" title="切换到英文">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.92 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8.02 8.02 0 0 1 18.92 8ZM12 4.04c.62.9 1.15 2.02 1.52 3.96h-3.04c.37-1.94.9-3.06 1.52-3.96ZM4.26 14a7.9 7.9 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26Zm.82 2h2.95c.34 1.3.82 2.5 1.38 3.56A8.02 8.02 0 0 1 5.08 16Zm2.95-8H5.08a8.02 8.02 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.03 8ZM12 19.96c-.62-.9-1.15-2.02-1.52-3.96h3.04c-.37 1.94-.9 3.06-1.52 3.96ZM14.11 14H9.89a14.7 14.7 0 0 1 0-4h4.22a14.7 14.7 0 0 1 0 4Zm.48 5.56A15.6 15.6 0 0 0 15.97 16h2.95a8.02 8.02 0 0 1-4.33 3.56ZM16.36 14a16.5 16.5 0 0 0 0-4h3.38a7.9 7.9 0 0 1 0 4h-3.38Z"/></svg>
+          <span id="lang-toggle-label">EN</span>
+        </button>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深色/浅色模式" title="切换深色/浅色模式" data-i18n-attr="aria-label:theme.toggle;title:theme.toggle">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10Zm0-13a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V5a1 1 0 0 1 1-1Zm0 14a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1ZM4 12a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Zm14 0a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2h-1a1 1 0 0 1-1-1ZM6.34 6.34a1 1 0 0 1 1.42 0l.7.71a1 1 0 0 1-1.41 1.41l-.71-.7a1 1 0 0 1 0-1.42Zm9.2 9.2a1 1 0 0 1 1.41 0l.71.71a1 1 0 0 1-1.42 1.41l-.7-.7a1 1 0 0 1 0-1.42Zm1.41-9.2a1 1 0 0 1 1.42 1.42l-.71.7a1 1 0 0 1-1.41-1.41l.7-.71Zm-9.2 9.2a1 1 0 0 1 1.42 1.42l-.71.7a1 1 0 0 1-1.41-1.41l.71-.71Z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21 14.2A9 9 0 0 1 9.8 3a9 9 0 1 0 11.2 11.2Z"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:menu.open">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 7h16v2H4V7Zm0 4h16v2H4v-2Zm0 4h16v2H4v-2Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="orb orb-a"></span>
+        <span class="orb orb-b"></span>
+        <span class="grid-lines"></span>
+      </div>
+      <div class="container hero-inner">
+        <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> <span data-i18n="index.eyebrow">Overseas Partner Resource Hub</span></p>
+        <h1><span data-i18n="index.heroTitle1">海外伙伴资源中心</span><br><span class="gradient-text" data-i18n="index.heroTitle2">一站式资源，加速全球业务落地</span></h1>
+        <p class="hero-desc" data-i18n="index.heroDesc">
+          汇聚解决方案、Demo、迁移指导与工具。每篇资源以 Markdown 编写，像读博客一样了解方案细节、动手步骤与最佳实践。
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#resources">
+            <span data-i18n="index.browse">浏览资源</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="m13.2 5.8 6.2 6.2-6.2 6.2-1.4-1.4 3.8-3.8H4.6v-2h11l-3.8-3.8 1.4-1.4Z"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#contribute" data-i18n="index.howToContribute">了解如何共建</a>
+        </div>
+
+        <dl class="hero-stats">
+          <div>
+            <dt data-i18n="index.statCategories">资源分类</dt>
+            <dd><span class="stat-num" id="stat-categories">—</span><span class="stat-unit" data-i18n="index.statCategoriesUnit">大类</span></dd>
+          </div>
+          <div>
+            <dt data-i18n="index.statResources">精选资源</dt>
+            <dd><span class="stat-num" id="stat-total">—</span><span class="stat-unit" data-i18n="index.statResourcesUnit">篇</span></dd>
+          </div>
+          <div>
+            <dt data-i18n="index.statContribute">共建方式</dt>
+            <dd><span class="stat-num" data-i18n="index.statContributeNum">开源</span><span class="stat-unit" data-i18n="index.statContributeUnit">共建</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Resources -->
+    <section class="section resources" id="resources">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker" data-i18n="index.resourcesKicker">Latest Articles</p>
+            <h2 class="section-title" data-i18n="index.resourcesTitle">精选资源</h2>
+            <p class="section-desc" data-i18n="index.resourcesDesc">按分类筛选，或直接搜索关键词，快速找到你需要的资源文档。</p>
+          </div>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10.5 3a7.5 7.5 0 1 0 4.55 13.46l4.25 4.24 1.41-1.41-4.24-4.25A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
+            <input id="search-input" type="search" placeholder="搜索资源、标签…" autocomplete="off" aria-label="搜索资源" data-i18n-attr="placeholder:index.searchPlaceholder;aria-label:index.searchAria">
+            <kbd aria-hidden="true">/</kbd>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="filter-bar" role="group" aria-label="资源分类筛选" data-i18n-attr="aria-label:index.filterAria" aria-busy="true">
+          <span class="skeleton skeleton-pill"></span>
+          <span class="skeleton skeleton-pill"></span>
+          <span class="skeleton skeleton-pill"></span>
+          <span class="skeleton skeleton-pill"></span>
+          <span class="skeleton skeleton-pill"></span>
+        </div>
+
+        <p class="result-status" id="result-status" aria-live="polite" data-i18n="index.statusLoading">正在加载资源…</p>
+
+        <div class="card-grid" id="card-grid" aria-busy="true">
+          <div class="card skeleton-card" aria-hidden="true">
+            <div class="skeleton skeleton-icon"></div>
+            <div class="skeleton skeleton-line w-60"></div>
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-line w-80"></div>
+            <div class="skeleton skeleton-line w-40"></div>
+          </div>
+          <div class="card skeleton-card" aria-hidden="true">
+            <div class="skeleton skeleton-icon"></div>
+            <div class="skeleton skeleton-line w-60"></div>
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-line w-80"></div>
+            <div class="skeleton skeleton-line w-40"></div>
+          </div>
+          <div class="card skeleton-card" aria-hidden="true">
+            <div class="skeleton skeleton-icon"></div>
+            <div class="skeleton skeleton-line w-60"></div>
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-line w-80"></div>
+            <div class="skeleton skeleton-line w-40"></div>
+          </div>
+          <div class="card skeleton-card" aria-hidden="true">
+            <div class="skeleton skeleton-icon"></div>
+            <div class="skeleton skeleton-line w-60"></div>
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-line w-80"></div>
+            <div class="skeleton skeleton-line w-40"></div>
+          </div>
+          <div class="card skeleton-card" aria-hidden="true">
+            <div class="skeleton skeleton-icon"></div>
+            <div class="skeleton skeleton-line w-60"></div>
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-line w-80"></div>
+            <div class="skeleton skeleton-line w-40"></div>
+          </div>
+          <div class="card skeleton-card" aria-hidden="true">
+            <div class="skeleton skeleton-icon"></div>
+            <div class="skeleton skeleton-line w-60"></div>
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-line w-80"></div>
+            <div class="skeleton skeleton-line w-40"></div>
+          </div>
+        </div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path fill="currentColor" d="M10.5 3a7.5 7.5 0 1 0 4.55 13.46l4.25 4.24 1.41-1.41-4.24-4.25A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
+          <h3 data-i18n="index.emptyTitle">没有找到匹配的资源</h3>
+          <p data-i18n="index.emptyDesc">换个关键词试试，或者欢迎向社区贡献新的资源。</p>
+          <button class="btn btn-ghost" id="reset-filters" type="button" data-i18n="index.resetFilters">清空筛选条件</button>
+        </div>
+
+        <div class="empty-state" id="load-error" hidden>
+          <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path fill="currentColor" d="M12 2 1 21h22L12 2Zm1 15h-2v-2h2v2Zm0-4h-2V9h2v4Z"/></svg>
+          <h3 data-i18n="index.loadErrorTitle">资源加载失败</h3>
+          <p id="load-error-detail" data-i18n="index.loadErrorDesc">请确认 content/manifest.json 存在，并在本地通过服务器访问页面。</p>
+          <p class="load-error-tip" data-i18n-html="index.loadErrorTipHtml">在项目根目录运行 <code>npm run dev</code> 后访问 <code>http://localhost:8000</code></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contribute -->
+    <section class="section contribute" id="contribute">
+      <div class="container">
+        <div class="contribute-panel reveal">
+          <div class="contribute-copy">
+            <p class="section-kicker light" data-i18n="index.contributeKicker">Open Source · Co-build</p>
+            <h2 data-i18n="index.contributeTitle">和伙伴一起，让资源中心持续生长</h2>
+            <p data-i18n="index.contributeDesc">每篇资源都是一个 Markdown 文件。新增内容只需在对应目录创建文件，提交 PR 后即可自动生成页面。</p>
+            <a class="btn btn-light" href="https://github.com/huaweicloud-samples/partner-resource-hub" target="_blank" rel="noopener">
+              <span data-i18n="index.contributeCta">前往 GitHub 仓库</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 5h6v2H7v10h10v-4h2v6H5V5Zm8 0h6v6h-2V8.41l-6.3 6.3-1.4-1.42L15.58 7H13V5Z"/></svg>
+            </a>
+          </div>
+          <ol class="steps">
+            <li><span class="step-num">01</span><div><strong data-i18n="index.step1Title">Fork 仓库</strong><p data-i18n="index.step1Desc">复制本项目到你的 GitHub 账号。</p></div></li>
+            <li><span class="step-num">02</span><div><strong data-i18n="index.step2Title">新增 Markdown 资源</strong><p data-i18n-html="index.step2DescHtml">在 <code>content/</code> 对应分类目录下创建或更新 <code>.md</code> 文件。</p></div></li>
+            <li><span class="step-num">03</span><div><strong data-i18n="index.step3Title">提交 Pull Request</strong><p data-i18n-html="index.step3DescHtml">运行 <code>npm run build</code> 更新索引，审核通过后自动部署上线。</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Partner Resource Hub</strong>
+        <p data-i18n="footer.tagline">海外伙伴资源中心 · 汇聚解决方案、Demo、迁移指导与工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="#resources" data-i18n="nav.resources">资源中心</a>
+        <a href="#contribute" data-i18n="nav.contribute">参与共建</a>
+        <a href="https://github.com/huaweicloud-samples/partner-resource-hub" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> partner-resource-hub · <span data-i18n="footer.note">由社区伙伴共同维护</span></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/shared.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
+</body>
+</html>

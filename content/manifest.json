@@ -1,0 +1,239 @@
+{
+  "generatedAt": "2026-12-25T03:38:13.700Z",
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "categories": [
+    {
+      "id": "solution",
+      "name": {
+        "zh": "解决方案",
+        "en": "Solutions"
+      },
+      "dir": "solutions"
+    },
+    {
+      "id": "demo",
+      "name": {
+        "zh": "Demo",
+        "en": "Demos"
+      },
+      "dir": "demos"
+    },
+    {
+      "id": "migration",
+      "name": {
+        "zh": "迁移指导",
+        "en": "Migration Guides"
+      },
+      "dir": "migration"
+    },
+    {
+      "id": "tool",
+      "name": {
+        "zh": "工具",
+        "en": "Tools"
+      },
+      "dir": "tools"
+    }
+  ],
+  "resources": [
+    {
+      "slug": "example-cross-border-ecommerce",
+      "category": "solution",
+      "categoryName": {
+        "zh": "解决方案",
+        "en": "Solutions"
+      },
+      "date": "2026-12-22",
+      "title": "示例：跨境电商出海解决方案",
+      "excerpt": "覆盖建站、营销、支付与合规的端到端云上方案，帮助品牌快速进入海外市场。",
+      "tags": [
+        "电商",
+        "全球化",
+        "合规"
+      ],
+      "link": "https://www.huaweicloud.com/intl/en-us/solution/",
+      "linkText": "查看官方解决方案",
+      "readingTime": 2,
+      "contentPath": "content/solutions/example-cross-border-ecommerce.zh.md",
+      "lang": "zh",
+      "translations": {
+        "zh": {
+          "title": "示例：跨境电商出海解决方案",
+          "excerpt": "覆盖建站、营销、支付与合规的端到端云上方案，帮助品牌快速进入海外市场。",
+          "tags": [
+            "电商",
+            "全球化",
+            "合规"
+          ],
+          "link": "https://www.huaweicloud.com/intl/en-us/solution/",
+          "linkText": "查看官方解决方案",
+          "readingTime": 2,
+          "contentPath": "content/solutions/example-cross-border-ecommerce.zh.md"
+        },
+        "en": {
+          "title": "Example: Cross-Border E-commerce Expansion Solution",
+          "excerpt": "An end-to-end cloud solution covering websites, marketing, payments, and compliance to help brands enter overseas markets quickly.",
+          "tags": [
+            "E-commerce",
+            "Globalization",
+            "Compliance"
+          ],
+          "link": "https://www.huaweicloud.com/intl/en-us/solution/",
+          "linkText": "View official solution",
+          "readingTime": 2,
+          "contentPath": "content/solutions/example-cross-border-ecommerce.en.md"
+        }
+      }
+    },
+    {
+      "slug": "example-ecs-quickstart-demo",
+      "category": "demo",
+      "categoryName": {
+        "zh": "Demo",
+        "en": "Demos"
+      },
+      "date": "2026-12-20",
+      "title": "示例：弹性云服务器快速入门 Demo",
+      "excerpt": "从创建实例到部署 Web 应用的完整演示，十分钟上手弹性云服务器 ECS。",
+      "tags": [
+        "ECS",
+        "入门",
+        "实操"
+      ],
+      "link": "https://github.com/huaweicloud-samples",
+      "linkText": "查看示例仓库",
+      "readingTime": 2,
+      "contentPath": "content/demos/example-ecs-quickstart-demo.zh.md",
+      "lang": "zh",
+      "translations": {
+        "zh": {
+          "title": "示例：弹性云服务器快速入门 Demo",
+          "excerpt": "从创建实例到部署 Web 应用的完整演示，十分钟上手弹性云服务器 ECS。",
+          "tags": [
+            "ECS",
+            "入门",
+            "实操"
+          ],
+          "link": "https://github.com/huaweicloud-samples",
+          "linkText": "查看示例仓库",
+          "readingTime": 2,
+          "contentPath": "content/demos/example-ecs-quickstart-demo.zh.md"
+        },
+        "en": {
+          "title": "Example: Elastic Cloud Server Quick Start Demo",
+          "excerpt": "A complete walkthrough from creating an instance to deploying a web app, getting started with ECS in ten minutes.",
+          "tags": [
+            "ECS",
+            "Quick Start",
+            "Hands-on"
+          ],
+          "link": "https://github.com/huaweicloud-samples",
+          "linkText": "View sample repository",
+          "readingTime": 2,
+          "contentPath": "content/demos/example-ecs-quickstart-demo.en.md"
+        }
+      }
+    },
+    {
+      "slug": "example-database-migration-guide",
+      "category": "migration",
+      "categoryName": {
+        "zh": "迁移指导",
+        "en": "Migration Guides"
+      },
+      "date": "2026-12-18",
+      "title": "示例：数据库迁移上云指南",
+      "excerpt": "梳理迁移评估、数据同步、割接演练与回滚方案的关键步骤与注意事项。",
+      "tags": [
+        "数据库",
+        "迁移评估",
+        "DRS"
+      ],
+      "link": "https://www.huaweicloud.com/intl/en-us/migration/",
+      "linkText": "查看迁移服务",
+      "readingTime": 2,
+      "contentPath": "content/migration/example-database-migration-guide.zh.md",
+      "lang": "zh",
+      "translations": {
+        "zh": {
+          "title": "示例：数据库迁移上云指南",
+          "excerpt": "梳理迁移评估、数据同步、割接演练与回滚方案的关键步骤与注意事项。",
+          "tags": [
+            "数据库",
+            "迁移评估",
+            "DRS"
+          ],
+          "link": "https://www.huaweicloud.com/intl/en-us/migration/",
+          "linkText": "查看迁移服务",
+          "readingTime": 2,
+          "contentPath": "content/migration/example-database-migration-guide.zh.md"
+        },
+        "en": {
+          "title": "Example: Database Migration to the Cloud Guide",
+          "excerpt": "Key steps and considerations for migration assessment, data synchronization, cutover rehearsal, and rollback planning.",
+          "tags": [
+            "Database",
+            "Migration Assessment",
+            "DRS"
+          ],
+          "link": "https://www.huaweicloud.com/intl/en-us/migration/",
+          "linkText": "View migration services",
+          "readingTime": 2,
+          "contentPath": "content/migration/example-database-migration-guide.en.md"
+        }
+      }
+    },
+    {
+      "slug": "example-cloud-cost-estimator",
+      "category": "tool",
+      "categoryName": {
+        "zh": "工具",
+        "en": "Tools"
+      },
+      "date": "2026-12-16",
+      "title": "示例：云资源成本评估工具",
+      "excerpt": "根据业务规格快速估算上云成本，生成可对比的报价清单，辅助方案决策。",
+      "tags": [
+        "成本",
+        "TCO",
+        "估算"
+      ],
+      "link": "https://support.huaweicloud.com/intl/en-us/",
+      "linkText": "查看官方支持中心",
+      "readingTime": 2,
+      "contentPath": "content/tools/example-cloud-cost-estimator.zh.md",
+      "lang": "zh",
+      "translations": {
+        "zh": {
+          "title": "示例：云资源成本评估工具",
+          "excerpt": "根据业务规格快速估算上云成本，生成可对比的报价清单，辅助方案决策。",
+          "tags": [
+            "成本",
+            "TCO",
+            "估算"
+          ],
+          "link": "https://support.huaweicloud.com/intl/en-us/",
+          "linkText": "查看官方支持中心",
+          "readingTime": 2,
+          "contentPath": "content/tools/example-cloud-cost-estimator.zh.md"
+        },
+        "en": {
+          "title": "Example: Cloud Resource Cost Estimator",
+          "excerpt": "Quickly estimate cloud costs from business specifications and generate comparable quotes to support solution decisions.",
+          "tags": [
+            "Cost",
+            "TCO",
+            "Estimation"
+          ],
+          "link": "https://support.huaweicloud.com/intl/en-us/",
+          "linkText": "View official support center",
+          "readingTime": 2,
+          "contentPath": "content/tools/example-cloud-cost-estimator.en.md"
+        }
+      }
+    }
+  ]
+}

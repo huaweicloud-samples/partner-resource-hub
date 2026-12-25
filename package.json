@@ -1,0 +1,15 @@
+{
+  "name": "partner-resource-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "海外伙伴资源中心：以 Markdown 驱动的 GitHub Pages 静态资源博客",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build-manifest.mjs",
+    "preview": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
