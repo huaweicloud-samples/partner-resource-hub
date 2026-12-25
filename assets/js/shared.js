@@ -35,6 +35,13 @@
       'lang.switchToZhAria': '切换到中文',
       'footer.tagline': '海外伙伴资源中心 · 汇聚解决方案、Demo、迁移指导与工具。',
       'footer.note': '由社区伙伴共同维护',
+      'footer.feedback': '反馈与建议',
+      'feedback.defaultTitle': '网站反馈与建议',
+      'feedback.defaultBody':
+        '### 反馈类型\n- [ ] 内容纠错 / 补充\n- [ ] 页面显示或功能问题\n- [ ] 新增资源建议\n- [ ] 其他建议\n\n### 详细描述\n（请描述你遇到的问题或建议）\n\n### 相关页面\n{url}\n\n---\n由 Partner Resource Hub 页面反馈入口提交',
+      'feedback.resourceTitle': '[资源反馈] {title}',
+      'feedback.resourceBody':
+        '### 相关资源\n{title}\n\n### 反馈内容\n（请描述该资源存在的问题或改进建议）\n\n### 相关页面\n{url}\n\n---\n由 Partner Resource Hub 页面反馈入口提交',
       'common.minRead': '约 {n} 分钟',
       'common.readMore': '阅读全文',
       'common.officialDefault': '查看官方资源',
@@ -75,6 +82,7 @@
       'index.contributeDesc':
         '每篇资源都是一个 Markdown 文件。新增内容只需在对应目录创建文件，提交 PR 后即可自动生成页面。',
       'index.contributeCta': '前往 GitHub 仓库',
+      'index.contributeFeedback': '反馈与建议',
       'index.step1Title': 'Fork 仓库',
       'index.step1Desc': '复制本项目到你的 GitHub 账号。',
       'index.step2Title': '新增 Markdown 资源',
@@ -104,6 +112,7 @@
       'post.linksTitle': '资源链接',
       'post.officialLink': '查看官方资源',
       'post.contribute': '参与共建',
+      'post.feedback': '反馈此资源',
       'post.backArrow': '← 返回资源列表',
       'post.back': '返回资源列表',
       'post.updated': '最后更新于',
@@ -146,6 +155,13 @@
       'lang.switchToZhAria': '切换到中文',
       'footer.tagline': 'Overseas Partner Resource Hub · Solutions, demos, migration guides, and tools.',
       'footer.note': 'Maintained by community partners',
+      'footer.feedback': 'Feedback & suggestions',
+      'feedback.defaultTitle': 'Website feedback & suggestions',
+      'feedback.defaultBody':
+        '### Feedback type\n- [ ] Content correction / addition\n- [ ] Display or feature issue\n- [ ] New resource suggestion\n- [ ] Other suggestion\n\n### Details\n(Describe the issue or suggestion)\n\n### Related page\n{url}\n\n---\nSubmitted from the Partner Resource Hub feedback entry',
+      'feedback.resourceTitle': '[Resource feedback] {title}',
+      'feedback.resourceBody':
+        '### Related resource\n{title}\n\n### Feedback\n(Describe the issue or improvement suggestion for this resource)\n\n### Related page\n{url}\n\n---\nSubmitted from the Partner Resource Hub feedback entry',
       'common.minRead': '{n} min read',
       'common.readMore': 'Read more',
       'common.officialDefault': 'View official resource',
@@ -187,6 +203,7 @@
       'index.contributeDesc':
         'Every resource is a single Markdown file. Add content by creating a file in the right folder and submitting a pull request; the page is generated automatically.',
       'index.contributeCta': 'Go to the GitHub repository',
+      'index.contributeFeedback': 'Feedback & suggestions',
       'index.step1Title': 'Fork the repository',
       'index.step1Desc': 'Copy this project to your GitHub account.',
       'index.step2Title': 'Add a Markdown resource',
@@ -217,6 +234,7 @@
       'post.linksTitle': 'Resource links',
       'post.officialLink': 'View official resource',
       'post.contribute': 'Contribute',
+      'post.feedback': 'Feedback on this resource',
       'post.backArrow': '← Back to resources',
       'post.back': 'Back to resources',
       'post.updated': 'Last updated',
@@ -295,6 +313,46 @@
     return value;
   }
 
+  var REPO_URL = 'https://github.com/huaweicloud-samples/partner-resource-hub';
+
+  function currentPageUrl() {
+    try {
+      var url = new URL(window.location.href);
+      url.hash = '';
+      return url.toString();
+    } catch (e) {
+      return window.location.href;
+    }
+  }
+
+  function buildFeedbackUrl(options) {
+    options = options || {};
+    var title = options.title || translate('feedback.defaultTitle');
+    var body = options.body || translate('feedback.defaultBody', { url: options.url || currentPageUrl() });
+    return REPO_URL + '/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+  }
+
+  function syncFeedbackLinks(scope, context) {
+    var container = scope || doc;
+    var resourceTitle = context && context.resourceTitle;
+    var pageUrl = (context && context.url) || currentPageUrl();
+    Array.prototype.forEach.call(container.querySelectorAll('[data-feedback]'), function (el) {
+      var href;
+      if (el.getAttribute('data-feedback') === 'resource' && resourceTitle) {
+        href = buildFeedbackUrl({
+          title: translate('feedback.resourceTitle', { title: resourceTitle }),
+          body: translate('feedback.resourceBody', { title: resourceTitle, url: pageUrl }),
+        });
+      } else {
+        href = buildFeedbackUrl({
+          title: translate('feedback.defaultTitle'),
+          body: translate('feedback.defaultBody', { url: pageUrl }),
+        });
+      }
+      el.setAttribute('href', href);
+    });
+  }
+
   function applyI18n(scope) {
     var container = scope || doc;
     root.lang = lang === 'zh' ? 'zh-CN' : 'en';
@@ -325,6 +383,8 @@
       langToggle.setAttribute('aria-label', aria);
       langToggle.setAttribute('title', aria);
     }
+
+    syncFeedbackLinks(container);
   }
 
   function escapeHtml(value) {
@@ -532,6 +592,8 @@
     localizeResource: localizeResource,
     categoryDisplayName: categoryDisplayName,
     cardIcon: cardIcon,
+    buildFeedbackUrl: buildFeedbackUrl,
+    syncFeedbackLinks: syncFeedbackLinks,
     loadManifest: loadManifest,
     cardHtml: cardHtml,
     initReveal: initReveal,

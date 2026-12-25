@@ -260,6 +260,7 @@
 
     els.body.innerHTML = html;
     fixLinksAndEnhance();
+    PRH.syncFeedbackLinks(doc, { resourceTitle: resource.title });
 
     if (els.loading) els.loading.hidden = true;
     if (els.error) els.error.hidden = true;

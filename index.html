@@ -96,9 +96,9 @@
             <dt data-i18n="index.statResources">精选资源</dt>
             <dd><span class="stat-num" id="stat-total">—</span><span class="stat-unit" data-i18n="index.statResourcesUnit">篇</span></dd>
           </div>
-          <div>
+          <div class="stat-contribute">
             <dt data-i18n="index.statContribute">共建方式</dt>
-            <dd><span class="stat-num" data-i18n="index.statContributeNum">开源</span><span class="stat-unit" data-i18n="index.statContributeUnit">共建</span></dd>
+            <dd><span class="stat-num stat-num-text" data-i18n="index.statContributeNum">开源</span><span class="stat-unit" data-i18n="index.statContributeUnit">共建</span></dd>
           </div>
         </dl>
       </div>
@@ -195,14 +195,22 @@
     <section class="section contribute" id="contribute">
       <div class="container">
         <div class="contribute-panel reveal">
-          <div class="contribute-copy">
-            <p class="section-kicker light" data-i18n="index.contributeKicker">Open Source · Co-build</p>
-            <h2 data-i18n="index.contributeTitle">和伙伴一起，让资源中心持续生长</h2>
-            <p data-i18n="index.contributeDesc">每篇资源都是一个 Markdown 文件。新增内容只需在对应目录创建文件，提交 PR 后即可自动生成页面。</p>
-            <a class="btn btn-light" href="https://github.com/huaweicloud-samples/partner-resource-hub" target="_blank" rel="noopener">
-              <span data-i18n="index.contributeCta">前往 GitHub 仓库</span>
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 5h6v2H7v10h10v-4h2v6H5V5Zm8 0h6v6h-2V8.41l-6.3 6.3-1.4-1.42L15.58 7H13V5Z"/></svg>
-            </a>
+          <div class="contribute-head">
+            <div class="contribute-copy">
+              <p class="section-kicker light" data-i18n="index.contributeKicker">Open Source · Co-build</p>
+              <h2 data-i18n="index.contributeTitle">和伙伴一起，让资源中心持续生长</h2>
+              <p data-i18n="index.contributeDesc">每篇资源都是一个 Markdown 文件。新增内容只需在对应目录创建文件，提交 PR 后即可自动生成页面。</p>
+            </div>
+            <div class="contribute-actions">
+              <a class="btn btn-light" href="https://github.com/huaweicloud-samples/partner-resource-hub" target="_blank" rel="noopener">
+                <span data-i18n="index.contributeCta">前往 GitHub 仓库</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 5h6v2H7v10h10v-4h2v6H5V5Zm8 0h6v6h-2V8.41l-6.3 6.3-1.4-1.42L15.58 7H13V5Z"/></svg>
+              </a>
+              <a class="btn btn-outline-light" href="https://github.com/huaweicloud-samples/partner-resource-hub/issues/new" target="_blank" rel="noopener" data-feedback="default">
+                <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 2v10h2.5v2.3L9.2 15H20V5H4Zm3 3h10v2H7V8Zm0 4h7v2H7v-2Z"/></svg>
+                <span data-i18n="index.contributeFeedback">反馈与建议</span>
+              </a>
+            </div>
           </div>
           <ol class="steps">
             <li><span class="step-num">01</span><div><strong data-i18n="index.step1Title">Fork 仓库</strong><p data-i18n="index.step1Desc">复制本项目到你的 GitHub 账号。</p></div></li>
@@ -223,6 +231,7 @@
       <div class="footer-links">
         <a href="#resources" data-i18n="nav.resources">资源中心</a>
         <a href="#contribute" data-i18n="nav.contribute">参与共建</a>
+        <a href="https://github.com/huaweicloud-samples/partner-resource-hub/issues/new" target="_blank" rel="noopener" data-feedback="default" data-i18n="footer.feedback">反馈与建议</a>
         <a href="https://github.com/huaweicloud-samples/partner-resource-hub" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
