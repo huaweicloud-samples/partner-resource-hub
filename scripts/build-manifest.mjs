@@ -4,11 +4,12 @@
  * 生成供页面读取的索引文件 content/manifest.json。
  *
  * 每个资源需要提供中英文两个 Markdown 版本：
- *   <slug>.zh.md 与 <slug>.en.md
+ *   <slug>/README.zh.md 与 <slug>/README.en.md，兼容旧版 <slug>.<lang>.md
  *
  * 用法：node scripts/build-manifest.mjs
  */
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import '../assets/vendor/marked.min.js';
+import { readdir, readFile, writeFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -121,6 +122,64 @@ function normalizeDate(value) {
   return date;
 }
 
+// Both layouts use the same resource model. Only README.<lang>.md is an article
+// inside a project, so Markdown attachments cannot become accidental posts.
+async function listArticles(dir, entries, errors) {
+  const articles = [];
+  for (const entry of entries) {
+    if (entry.name.startsWith('.')) continue;
+    const rel = dir + '/' + entry.name;
+    if (entry.isDirectory()) {
+      const children = await readdir(path.join(ROOT, rel), { withFileTypes: true });
+      const docs = children.filter(f => f.isFile() && /^README\.(zh|en)\.md$/.test(f.name));
+      if (!docs.length) errors.push(rel + '：请提供 README.zh.md 和 README.en.md');
+      for (const doc of docs) {
+        articles.push({ slug: entry.name, lang: doc.name.split('.')[1], project: true, relPath: rel + '/' + doc.name });
+      }
+    } else if (entry.isFile() && entry.name.endsWith('.md')) {
+      const match = /^(.+)\.(zh|en)\.md$/.exec(entry.name);
+      if (!match) errors.push(rel + '：文件名需为 <slug>.zh.md 或 <slug>.en.md');
+      else articles.push({ slug: match[1], lang: match[2], project: false, relPath: rel });
+    }
+  }
+  return articles;
+}
+
+async function collectFiles(dir, prefix = '') {
+  const files = [];
+  const root = path.join(ROOT, dir);
+  const entries = await readdir(root, { withFileTypes: true }).catch(err => {
+    if (err.code === 'ENOENT') return [];
+    throw err;
+  });
+  for (const item of entries) {
+    if (/^(\.|~\$)/.test(item.name)) continue;
+    const name = prefix + item.name;
+    const filePath = dir + '/' + item.name;
+    if (item.isDirectory()) files.push(...await collectFiles(filePath, name + '/'));
+    if (item.isFile()) files.push({ name, path: filePath, size: (await stat(path.join(ROOT, filePath))).size });
+  }
+  return files.sort((a, b) => a.path.localeCompare(b.path, 'en'));
+}
+
+async function checkReferences(body, relPath) {
+  const refs = new Set();
+  const md = globalThis.marked;
+  md.walkTokens(md.lexer(body), token => {
+    if (!['link', 'image'].includes(token.type)) return;
+    const href = token.href;
+    if (!href || /^(?:[a-z][\w+.-]*:|[/?#])/i.test(href)) return;
+    const ref = decodeURIComponent(href.split(/[?#]/)[0]);
+    if (token.type === 'image' || /^(?:\.\/)*(?:files|images)\//.test(ref)) refs.add(ref);
+  });
+  for (const ref of refs) {
+    const target = path.posix.join(path.posix.dirname(relPath), ref);
+    if (!target.startsWith('content/') || !(await stat(path.join(ROOT, target)).catch(() => null))?.isFile()) {
+      throw new Error('本地图片或附件不存在：' + ref);
+    }
+  }
+}
+
 async function collectResources() {
   const bySlug = new Map();
   const errors = [];
@@ -135,23 +194,14 @@ async function collectResources() {
       continue;
     }
 
-    for (const entry of entries) {
-      if (!entry.isFile() || !entry.name.endsWith('.md')) continue;
-      const filePath = path.join(dirPath, entry.name);
-      const relPath = `content/${category.dir}/${entry.name}`;
-
-      const nameMatch = /^(.+)\.(zh|en)\.md$/.exec(entry.name);
-      if (!nameMatch) {
-        errors.push(`${relPath}：文件名需为 <slug>.zh.md 或 <slug>.en.md（中英文两个版本）`);
-        continue;
-      }
-
-      const slug = nameMatch[1];
-      const lang = nameMatch[2];
+    const articles = await listArticles('content/' + category.dir, entries, errors);
+    for (const {slug, lang, project, relPath} of articles) {
+      const filePath = path.join(ROOT, relPath);
 
       try {
         const raw = await readFile(filePath, 'utf8');
-        const { data, body } = parseFrontMatter(raw);
+        const { data, body } = parseFrontMatter(raw.replace(/^\uFEFF/, ''));
+        if (project) await checkReferences(body, relPath);
 
         for (const field of REQUIRED_FIELDS) {
           if (data[field] === undefined || data[field] === '') {
@@ -181,16 +231,15 @@ async function collectResources() {
             category: category.id,
             categoryName: category.name,
             date: normalizeDate(data.date),
+            project,
+            attachments: project ? await collectFiles(path.posix.dirname(relPath) + '/files') : [],
             translations: {},
           };
           bySlug.set(slug, record);
-        } else if (record.category !== category.id) {
-          throw new Error(`slug "${slug}" 与 content/${record.category} 下的同名资源冲突`);
+        } else if (record.category !== category.id || record.project !== project) {
+          throw new Error(`slug "${slug}" 与已有资源冲突，目录和旧版文件不能共用同一标识`);
         } else if (record.date !== normalizeDate(data.date)) {
           throw new Error(`中英文版本的 date 不一致（${record.date} / ${data.date}）`);
-        } else {
-          record.category = category.id;
-          record.categoryName = category.name;
         }
 
         if (record.translations[lang]) {
@@ -206,7 +255,8 @@ async function collectResources() {
   for (const record of bySlug.values()) {
     for (const lang of LANGUAGES) {
       if (!record.translations[lang]) {
-        errors.push(`${record.slug}：缺少 ${lang} 语言版本（需提供 ${record.slug}.zh.md 与 ${record.slug}.en.md）`);
+        const stem = record.project ? 'README' : record.slug;
+        errors.push(`${record.slug}：缺少 ${lang} 语言版本（需提供 ${stem}.${lang}.md）`);
       }
     }
   }
@@ -230,6 +280,7 @@ async function collectResources() {
       readingTime: base.readingTime,
       contentPath: base.contentPath,
       lang: 'zh',
+      ...(record.project ? { attachments: record.attachments } : {}),
       translations: {
         zh: record.translations.zh,
         en: record.translations.en,
@@ -253,7 +304,13 @@ export async function buildManifest({ silent = false } = {}) {
     categories: CATEGORIES.map(({ id, name, dir }) => ({ id, name, dir })),
     resources,
   };
-  await writeFile(OUTPUT_FILE, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+  // Reopening the preview should not dirty a tracked, unchanged index.
+  const previous = await readFile(OUTPUT_FILE, 'utf8').then(JSON.parse).catch(() => null);
+  if (previous && JSON.stringify({ ...previous, generatedAt: manifest.generatedAt }) === JSON.stringify(manifest)) {
+    manifest.generatedAt = previous.generatedAt;
+  } else {
+    await writeFile(OUTPUT_FILE, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+  }
   if (!silent) {
     console.log(`✓ 已生成 content/manifest.json，共 ${resources.length} 项资源（中英文各 ${resources.length} 篇）`);
     for (const c of manifest.categories) {

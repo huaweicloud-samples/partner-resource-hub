@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T04:36:49.704Z",
+  "generatedAt": "2026-12-26T05:19:03.300Z",
   "languages": [
     "zh",
     "en"
@@ -39,6 +39,73 @@
     }
   ],
   "resources": [
+    {
+      "slug": "nacos-cluster",
+      "category": "solution",
+      "categoryName": {
+        "zh": "解决方案",
+        "en": "Solutions"
+      },
+      "date": "2026-12-26",
+      "title": "示例：Nacos 三节点集群架构与地址规划",
+      "excerpt": "通过一张架构图了解客户端如何访问 Nacos，再用 Terraform 在本地核对三个节点的内网地址。",
+      "tags": [
+        "Nacos",
+        "ECS",
+        "ELB",
+        "RDS",
+        "Terraform"
+      ],
+      "link": "",
+      "linkText": "查看官方资源",
+      "readingTime": 1,
+      "contentPath": "content/solutions/nacos-cluster/README.zh.md",
+      "lang": "zh",
+      "attachments": [
+        {
+          "name": "solution.pptx",
+          "path": "content/solutions/nacos-cluster/files/solution.pptx",
+          "size": 26648
+        },
+        {
+          "name": "terraform.zip",
+          "path": "content/solutions/nacos-cluster/files/terraform.zip",
+          "size": 548
+        }
+      ],
+      "translations": {
+        "zh": {
+          "title": "示例：Nacos 三节点集群架构与地址规划",
+          "excerpt": "通过一张架构图了解客户端如何访问 Nacos，再用 Terraform 在本地核对三个节点的内网地址。",
+          "tags": [
+            "Nacos",
+            "ECS",
+            "ELB",
+            "RDS",
+            "Terraform"
+          ],
+          "link": "",
+          "linkText": "查看官方资源",
+          "readingTime": 1,
+          "contentPath": "content/solutions/nacos-cluster/README.zh.md"
+        },
+        "en": {
+          "title": "Example: Planning a three-node Nacos cluster",
+          "excerpt": "Trace a request through a Nacos cluster and use Terraform locally to check the private addresses of its three nodes.",
+          "tags": [
+            "Nacos",
+            "ECS",
+            "ELB",
+            "RDS",
+            "Terraform"
+          ],
+          "link": "",
+          "linkText": "View official resource",
+          "readingTime": 1,
+          "contentPath": "content/solutions/nacos-cluster/README.en.md"
+        }
+      }
+    },
     {
       "slug": "example-cross-border-ecommerce",
       "category": "solution",

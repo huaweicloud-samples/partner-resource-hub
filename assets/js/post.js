@@ -35,7 +35,7 @@
   var headings = [];
 
   function stripFrontMatter(raw) {
-    return raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+    return raw.replace(/^\uFEFF/, '').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
   }
 
   function showError(title, detail) {
@@ -52,22 +52,9 @@
     if (meta) meta.setAttribute('content', text);
   }
 
-  function fixLinksAndEnhance() {
+  function fixLinksAndEnhance(resource, manifest) {
     var body = els.body;
-
-    // 站内 .md 相对链接 -> post.html?slug=xxx；外部链接新窗口打开
-    Array.prototype.forEach.call(body.querySelectorAll('a[href]'), function (a) {
-      var href = a.getAttribute('href') || '';
-      var mdMatch = /(?:^|\/)([^/?#]+?)(?:\.(?:zh|en))?\.md(?:[?#].*)?$/i.exec(href);
-      if (mdMatch) {
-        a.setAttribute('href', 'post.html?slug=' + encodeURIComponent(mdMatch[1]));
-        return;
-      }
-      if (/^https?:\/\//i.test(href)) {
-        a.setAttribute('target', '_blank');
-        a.setAttribute('rel', 'noopener');
-      }
-    });
+    PRH.enhanceProject(body, resource, manifest);
 
     // 表格横向滚动容器
     Array.prototype.forEach.call(body.querySelectorAll('table'), function (table) {
@@ -226,7 +213,7 @@
     var categoryLabel = PRH.localizedField(resource.categoryName) || resource.category;
     if (els.crumbCategory) {
       els.crumbCategory.textContent = categoryLabel;
-      els.crumbCategory.setAttribute('href', 'index.html?category=' + encodeURIComponent(resource.category));
+      els.crumbCategory.setAttribute('href', 'index.html?category=' + encodeURIComponent(resource.category) + '&lang=' + PRH.lang);
     }
     if (els.crumbTitle) els.crumbTitle.textContent = resource.title;
     if (els.badge) {
@@ -258,8 +245,16 @@
       }
     }
 
-    els.body.innerHTML = html;
-    fixLinksAndEnhance();
+    // Resolve relative resources before inserting into the live DOM.
+    var template = doc.createElement('template');
+    template.innerHTML = html;
+    var base = PRH.fileUrl(resource.contentPath);
+    template.content.querySelectorAll('img[src]').forEach(function (image) {
+      image.loading = 'lazy';
+      image.src = new URL(image.getAttribute('src'), base).href;
+    });
+    els.body.replaceChildren(template.content);
+    fixLinksAndEnhance(resource, manifest);
     PRH.syncFeedbackLinks(doc, { resourceTitle: resource.title });
 
     if (els.loading) els.loading.hidden = true;
@@ -292,7 +287,7 @@
           return;
         }
         var resource = PRH.localizeResource(source);
-        return fetch(resource.contentPath, { cache: 'no-store' })
+        return fetch(PRH.fileUrl(resource.contentPath), { cache: 'no-store' })
           .then(function (res) {
             if (!res.ok) throw new Error('HTTP ' + res.status);
             return res.text();
