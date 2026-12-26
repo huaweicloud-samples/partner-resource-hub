@@ -32,6 +32,9 @@ const MIME = {
   '.jpeg': 'image/jpeg',
   '.gif': 'image/gif',
   '.webp': 'image/webp',
+  '.pdf': 'application/pdf',
+  '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  '.zip': 'application/zip',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
 };
@@ -91,7 +94,7 @@ async function startWatching() {
     watcher = watch(CONTENT_DIR, { recursive: true });
     for await (const event of watcher) {
       const filename = String(event.filename || '');
-      if (!filename.endsWith('.md') && !filename.endsWith('.markdown')) continue;
+      if (filename === 'manifest.json') continue;
       clearTimeout(timer);
       timer = setTimeout(async () => {
         try {

@@ -108,6 +108,15 @@
       'post.breadcrumbHome': '首页',
       'post.breadcrumbResources': '资源',
       'post.tocAria': '文章目录',
+      'post.files': '项目附件',
+      'post.download': '下载',
+      'post.loadingSlides': '正在读取演示文稿…',
+      'post.failedSlides': '无法预览，请下载原件查看。',
+      'post.prev': '上一页',
+      'post.next': '下一页',
+      'post.expand': '放大查看',
+      'post.full': '全屏',
+      'post.close': '关闭',
       'post.tocTitle': '目录',
       'post.linksTitle': '资源链接',
       'post.officialLink': '查看官方资源',
@@ -230,6 +239,15 @@
       'post.breadcrumbHome': 'Home',
       'post.breadcrumbResources': 'Resources',
       'post.tocAria': 'Table of contents',
+      'post.files': 'Project files',
+      'post.download': 'Download',
+      'post.loadingSlides': 'Loading slides…',
+      'post.failedSlides': 'Preview unavailable. Download the original to view it.',
+      'post.prev': 'Previous',
+      'post.next': 'Next',
+      'post.expand': 'Enlarge image',
+      'post.full': 'Full screen',
+      'post.close': 'Close',
       'post.tocTitle': 'Contents',
       'post.linksTitle': 'Resource links',
       'post.officialLink': 'View official resource',
@@ -459,7 +477,10 @@
       })
       .join('');
     var delay = opts.entering ? ' style="animation-delay:' + ((opts.delay || 0) % 9) * 55 + 'ms"' : '';
-    var link = 'post.html?slug=' + encodeURIComponent(r.slug);
+    var link = 'post.html?slug=' + encodeURIComponent(r.slug) + '&amp;lang=' + lang;
+    var formats = Array.from(new Set((r.attachments || []).map(function (file) {
+      return file.name.split('.').pop().toUpperCase();
+    }))).slice(0, 4);
     var categoryName = localizedField(r.categoryName, lang) || r.category;
     return (
       '<article class="card post-card' + (opts.entering ? ' is-entering' : '') + '" data-category="' + escapeHtml(r.category) + '"' + delay + '>' +
@@ -470,6 +491,7 @@
       '<h3><a class="card-title-link" href="' + link + '">' + escapeHtml(r.title) + '</a></h3>' +
       '<p>' + escapeHtml(r.excerpt) + '</p>' +
       '<ul class="tags">' + tags + '</ul>' +
+      (formats.length ? '<div class="file-formats">' + translate('post.files') + ' · ' + escapeHtml(formats.join(' / ')) + '</div>' : '') +
       '<div class="card-foot">' +
       '<span class="card-meta">' + escapeHtml(formatDate(r.date, lang)) + ' · ' + escapeHtml(translate('common.minRead', { n: Number(r.readingTime) || 1 })) + '</span>' +
       '<a class="card-link" href="' + link + '">' + escapeHtml(translate('common.readMore')) + ' <span aria-hidden="true">→</span></a>' +
@@ -480,6 +502,11 @@
 
   /* ---------- 应用静态文案与语言设置 ---------- */
   applyI18n(doc);
+  doc.querySelectorAll('a[href^="index.html"]').forEach(function (el) {
+    var url = new URL(el.href);
+    url.searchParams.set('lang', lang);
+    el.href = url.href;
+  });
 
   /* ---------- 年份 ---------- */
   var yearEl = doc.getElementById('year');

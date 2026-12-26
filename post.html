@@ -20,6 +20,7 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/project.css">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
@@ -130,6 +131,10 @@
             <div class="markdown-body" id="post-body"></div>
 
             <aside class="post-aside">
+              <section id="project-files" class="aside-card" hidden>
+                <h2 class="aside-title" data-i18n="post.files">项目附件</h2>
+                <div id="file-list"></div>
+              </section>
               <nav class="aside-card toc-card" id="toc-card" aria-label="文章目录" data-i18n-attr="aria-label:post.tocAria">
                 <p class="aside-title" data-i18n="post.tocTitle">目录</p>
                 <ul class="toc-list" id="toc-list"></ul>
@@ -185,6 +190,7 @@
 
   <script src="assets/vendor/marked.min.js" defer></script>
   <script src="assets/js/shared.js" defer></script>
+  <script src="assets/js/project.js" defer></script>
   <script src="assets/js/post.js" defer></script>
 </body>
 </html>
