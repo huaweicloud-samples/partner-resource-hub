@@ -79,7 +79,7 @@ content/solutions/nacos-cluster/
 ```
 
 - 图片和附件路径相对于当前 README，文件名大小写要与 Git 记录一致。带空格的路径可以写为 `[方案](<./files/项目 介绍.pptx>)`。
-- 在独立段落写一条 PPTX 链接即可指定预览位置。未单独引用的 PPTX 在正文末尾显示入口。点击后浏览器读取原件，可翻页或全屏。复杂字体和动画请下载原件查看。
+- 将 PPTX 链接单独写成一段，正文会自动加载并展示第一页，支持翻页、全屏和下载。仅放在 `files/` 的 PPTX 只提供下载。复杂字体和动画请下载原件查看。
 - 网站自动列出 `files/` 下的公开附件。两种语言共用一份，所有提交的文件都会公开，请在提交前检查。
 - 站内互链可以用 `[另一个项目](../other-project/README.zh.md)`。网站按当前界面语言打开目标。
 - `npm test` 可检查新旧目录兼容性和附件校验逻辑。`npm run build` 生成索引，检查语言、日期、项目名和 Markdown 引用的本地图片及附件。运行 `npm run dev` 后访问 `http://localhost:8000/post.html?slug=nacos-cluster&lang=zh`，切换语言核对两篇文档。提交项目目录和更新后的索引。

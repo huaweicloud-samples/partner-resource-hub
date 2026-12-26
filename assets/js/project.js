@@ -78,7 +78,7 @@
     const forward = button('next', () => show(index + 1));
     const full = button('full', () => document.fullscreenElement
       ? document.exitFullscreen() : container.requestFullscreen());
-    const start = button('preview', async () => {
+    async function loadSlides() {
       status.textContent = t('post.loadingSlides');
       bar.replaceChildren(status);
       try {
@@ -94,16 +94,16 @@
         status.textContent = '1 / ' + viewer.slideCount;
         prev.disabled = true;
         forward.disabled = viewer.slideCount === 1;
-        if (!forward.disabled) forward.focus({preventScroll: true});
       } catch { failed(); }
-    });
+    }
     container.onkeydown = event => {
       if (!viewer) return;
       if (event.key === 'ArrowLeft') prev.click();
       if (event.key === 'ArrowRight') forward.click();
     };
-    bar.append(start);
     container.append(header, stage, bar);
+    // Measure the viewer after the article is visible.
+    requestAnimationFrame(loadSlides);
     return container;
   }
 
@@ -116,13 +116,7 @@
         docs.set(fileUrl(translation.contentPath).pathname, record.slug);
       }
     }
-    const previews = new Map();
-    function embed(file, link, location) {
-      const slides = presentation(file, link);
-      previews.set(file, slides);
-      if (location) location.replaceWith(slides);
-      else body.append(slides);
-    }
+    const embedded = new Set();
     for (const link of body.querySelectorAll('a[href]')) {
       const href = link.getAttribute('href');
       if (!href || href.startsWith('#')) continue;
@@ -141,9 +135,10 @@
         link.href = url.href;
         if (!file) continue;
         const parent = link.parentElement;
-        if (/\.pptx$/i.test(file.name) && !previews.has(file) && parent.matches('p') &&
+        if (/\.pptx$/i.test(file.name) && !embedded.has(file) && parent.matches('p') &&
             parent.childElementCount === 1 && parent.textContent.trim() === link.textContent.trim()) {
-          embed(file, link, parent);
+          embedded.add(file);
+          parent.replaceWith(presentation(file, link));
         } else if (!/\.pdf$/i.test(file.name)) link.download = '';
       }
     }
@@ -157,14 +152,6 @@
       link.title = t('post.download') + ' ' + file.name;
       const kb = file.size / 1024;
       row.append(link, el('small', kb < 1024 ? Math.ceil(kb) + ' KB' : (kb / 1024).toFixed(1) + ' MB'));
-      if (/\.pptx$/i.test(file.name)) {
-        if (!previews.has(file)) embed(file, link);
-        row.append(button('preview', () => {
-          const target = previews.get(file);
-          target.scrollIntoView({block:'center'});
-          target.querySelector('button:only-child')?.click();
-        }));
-      }
       list.append(row);
     }
     document.getElementById('project-files').hidden = !files.size;

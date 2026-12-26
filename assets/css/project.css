@@ -14,7 +14,6 @@
 .file-control { padding: 6px 10px; border: 1px solid var(--border); background: var(--bg-elevated); border-radius: 8px; }
 .file-control:hover:not(:disabled) { background: var(--bg-subtle); }
 .file-control:disabled { color: var(--muted); opacity: .55; cursor: default; }
-.file-row .file-control { grid-column: 1 / -1; justify-self: start; }
 .markdown-body .article-image { display: block; cursor: zoom-in; }
 .article-image img { display: block; max-width: 100%; height: auto; margin: 18px auto; border-radius: 12px; }
 .image-viewer { margin: auto; background: var(--bg-elevated); border: none; border-radius: 12px; width: min(94vw, 1540px); max-width: 96vw; }
