@@ -49,5 +49,5 @@ npx skills add huaweicloud/huaweicloud-skills --skill huawei-cloud-cdn-dns-resol
 
 ## 权限说明
 
-- cdn:*:query*（ListDomains/v2、ShowDomainDetailByName、ShowIpInfo/v2）
-- cdn:configuration:queryDomains
+- CDN 域名查询只读权限（域名列表、域名详情、IP 归属查询）
+- CDN 域名配置查询只读权限

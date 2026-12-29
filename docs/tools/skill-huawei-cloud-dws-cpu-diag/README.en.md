@@ -44,5 +44,5 @@ When the 'data-warehouse' cluster CPU alarmed yesterday, which SQL was running?
 
 ## Permissions
 
-- dws:clusters:get, dws:clusters:list
-- dws:metricData:get, dws:hostOverview:get
+- DWS cluster read-only (list/get clusters)
+- DWS monitoring read-only (metric data/host overview)

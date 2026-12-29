@@ -47,5 +47,5 @@ Evaluate the load on web-01, web-02 and api-server-05 and suggest which of them 
 
 ## Permissions
 
-- ecs:cloudServers:list, ecs:cloudServers:get
-- ces:metrics:list, ces:metricData:get
+- ECS cloud server read-only (list/get instances)
+- CES monitoring read-only (metrics/metric data)

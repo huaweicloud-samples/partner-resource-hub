@@ -47,5 +47,5 @@ npx skills add huaweicloud/huaweicloud-skills --skill huawei-cloud-ces-ecs-monit
 
 ## 权限说明
 
-- ecs:cloudServers:list、ecs:cloudServers:get
-- ces:metrics:list、ces:metricData:get
+- ECS 云服务器只读权限（查询实例列表与详情）
+- CES 监控只读权限（查询指标与指标数据）

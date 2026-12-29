@@ -44,5 +44,5 @@ dws-prod-01 这个集群 CPU 一直 90% 以上，帮我诊断根因。
 
 ## 权限说明
 
-- dws:clusters:get、dws:clusters:list
-- dws:metricData:get、dws:hostOverview:get
+- DWS 集群只读权限（查询集群列表与详情）
+- DWS 监控只读权限（查询指标数据与主机概览）

@@ -47,4 +47,4 @@ npx skills add huaweicloud/huaweicloud-skills --skill huawei-cloud-maas-tokens-u
 ## 权限说明
 
 - ModelArts 监控读权限（查询 MaaS ShowStatistics 统计）
-- IAM 项目只读权限（GET /v3/projects，解析 project_id）
+- IAM 项目只读权限（解析 project_id）

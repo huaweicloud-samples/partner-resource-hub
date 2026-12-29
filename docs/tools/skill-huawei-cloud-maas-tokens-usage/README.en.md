@@ -47,4 +47,4 @@ Show the request count and error rate for my API Key 'qwen-prod' last month.
 ## Permissions
 
 - ModelArts monitoring read (query MaaS ShowStatistics)
-- IAM project read (GET /v3/projects to resolve project_id)
+- IAM project read (resolve project_id)

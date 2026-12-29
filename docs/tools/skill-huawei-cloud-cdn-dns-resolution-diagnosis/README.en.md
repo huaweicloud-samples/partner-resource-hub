@@ -49,5 +49,5 @@ Probe the resolution latency of assets.example.com across carriers.
 
 ## Permissions
 
-- cdn:*:query* (ListDomains/v2, ShowDomainDetailByName, ShowIpInfo/v2)
-- cdn:configuration:queryDomains
+- CDN domain query read-only (domain list, domain detail, IP info)
+- CDN domain configuration query read-only

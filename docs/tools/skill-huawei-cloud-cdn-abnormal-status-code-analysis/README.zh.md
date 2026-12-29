@@ -49,5 +49,5 @@ cdn.example.com 的 403 突然变多了，帮我定位原因。
 
 ## 权限说明
 
-- cdn:*:query*（含 cdn:configuration:queryDomains）
-- cdn:log:*（日志取证）
+- CDN 域名查询只读权限（含域名配置查询）
+- CDN 日志只读权限（日志取证）

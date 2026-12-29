@@ -49,5 +49,5 @@ Count yesterday's 4xx volume and main types for cdn.example.com.
 
 ## Permissions
 
-- cdn:*:query* (including cdn:configuration:queryDomains)
-- cdn:log:* (log forensics)
+- CDN domain query read-only (including domain configuration queries)
+- CDN log read-only (log forensics)
