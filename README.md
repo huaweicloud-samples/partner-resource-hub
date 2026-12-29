@@ -26,8 +26,8 @@
 │   ├── content.mjs                 # 内容扫描、校验、路由重写
 │   └── validate-content.mjs        # 校验入口
 ├── tests/projects.test.mjs         # 内容校验与外链/路由测试
-├── licenses/pptx-renderer/         # PPTX 渲染依赖的许可证与第三方声明
-├── .github/workflows/pages.yml     # GitHub Actions 构建并部署 Pages
+├── .github/workflows/ci.yml        # GitHub Actions：PR / push 时构建与内容校验（CI 门禁）
+├── .github/workflows/deploy.yml    # GitHub Actions：合并到 main 后构建并部署 Pages
 ├── package.json
 └── README.md
 ```
@@ -160,13 +160,14 @@ linkText: 查看示例仓库
 
 ## 部署到 GitHub Pages
 
-仓库已包含 `.github/workflows/pages.yml`。推送到 `main` 分支后：
+仓库包含两个工作流：
 
-1. 打开仓库 **Settings → Pages**。
-2. 在 **Build and deployment** 中将 **Source** 选择为 **GitHub Actions**。
-3. Actions 会执行 `npm ci`、`npm test`、`npm run build`，并上传 `docs/.vitepress/dist` 部署。
+- `.github/workflows/ci.yml`：在 PR 及推送到 `main` 时执行 `npm ci`、`npm test`、`npm run build`，作为合并前的门禁（建议在分支保护中将 **Build & Test** 设为必过检查）。
+- `.github/workflows/deploy.yml`：仅在合并到 `main`（push）或手动触发时构建并上传 `docs/.vitepress/dist` 部署到 Pages。
 
-工作流默认使用 `/partner-resource-hub/` 作为 base；可在仓库 **Settings → Secrets and variables → Actions → Variables** 中添加 `BASE_PATH` 变量覆盖（例如 `/`）。
+首次部署前，打开仓库 **Settings → Pages**，在 **Build and deployment** 中将 **Source** 选择为 **GitHub Actions**。
+
+两个工作流默认都使用 `/partner-resource-hub/` 作为 base；可在仓库 **Settings → Secrets and variables → Actions → Variables** 中添加 `BASE_PATH` 变量覆盖（例如 `/`）。
 
 `docs/public/.nojekyll` 会随构建复制进产物，避免 GitHub Pages 的 Jekyll 处理忽略以下划线开头的资源文件。
 
