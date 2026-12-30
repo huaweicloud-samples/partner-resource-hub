@@ -6,6 +6,7 @@ import { data as contentData } from '../../data/resources.data';
 import WorldConnections from './WorldConnections.vue';
 import {
   RESOURCE_ICONS,
+  attachmentType,
   categoryName,
   feedbackUrl,
   formatDate,
@@ -156,10 +157,7 @@ function cardLink(resource: any) {
 }
 
 function attachmentTypes(files: { name: string }[] = []) {
-  return [...new Set(files.map(({ name }) => {
-    const ext = /\.([a-z0-9]{1,8})$/i.exec(name)?.[1].toUpperCase();
-    return ext === 'PPTX' ? 'PPT' : ext || 'FILE';
-  }))];
+  return [...new Set(files.map(file => attachmentType(file.name)))];
 }
 
 const visible = computed(() => {

@@ -6,7 +6,6 @@ import { categoryName, formatDate, type Lang } from '../utils';
 
 const props = defineProps<{
   resource: any;
-  translation: any;
   lang: Lang;
 }>();
 
@@ -15,15 +14,11 @@ const { frontmatter } = useData();
 const t = computed(() =>
   props.lang === 'zh'
     ? {
-        files: '项目附件',
-        download: '下载',
         related: '相关资源',
         readMore: '阅读全文',
         minRead: (n: number) => `约 ${n} 分钟`,
       }
     : {
-        files: 'Project attachments',
-        download: 'Download',
         related: 'Related resources',
         readMore: 'Read more',
         minRead: (n: number) => `${n} min read`,
@@ -45,33 +40,9 @@ function rtr(resource: any) {
   return resource.translations[props.lang] || resource.translations.en;
 }
 
-function formatSize(size: number) {
-  const kb = size / 1024;
-  return kb < 1024 ? `${Math.ceil(kb)} KB` : `${(kb / 1024).toFixed(1)} MB`;
-}
-
 </script>
 
 <template>
-  <section v-if="resource.attachments?.length" class="prh-attachments" :aria-label="t.files">
-    <h2>{{ t.files }}</h2>
-    <div class="prh-file-list">
-      <div v-for="file in resource.attachments" :key="file.path" class="prh-file-row">
-        <a
-          :href="withBase(file.url)"
-          :download="file.name"
-          :title="`${t.download} ${file.name}`"
-        >
-          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
-            <path fill="currentColor" d="M12 3v10.6l3.3-3.3 1.4 1.4L12 17.4l-4.7-5.7 1.4-1.4L12 13.6V3h0Zm-7 16h14v2H5v-2Z" />
-          </svg>
-          {{ file.name }}
-        </a>
-        <small>{{ formatSize(file.size) }}</small>
-      </div>
-    </div>
-  </section>
-
   <section v-if="related.length" class="prh-related">
     <h2>{{ t.related }}</h2>
     <div class="prh-related-grid">

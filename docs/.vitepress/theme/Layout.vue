@@ -5,6 +5,7 @@ import SiteWordmark from './components/SiteWordmark.vue';
 import { useData, useRoute } from 'vitepress';
 import { data as contentData } from '../data/resources.data';
 import ResourceHeader from './components/ResourceHeader.vue';
+import ResourceAttachments from './components/ResourceAttachments.vue';
 import ResourceAfter from './components/ResourceAfter.vue';
 import ResourceAside from './components/ResourceAside.vue';
 import SiteFooter from './components/SiteFooter.vue';
@@ -60,11 +61,17 @@ const isResource = computed(() => !!current.value);
       <ResourceAfter
         v-if="current"
         :resource="current.resource"
-        :translation="current.translation"
         :lang="current.lang"
       />
     </template>
     <template #aside-outline-after>
+      <ResourceAttachments
+        v-if="current?.resource.attachments.length"
+        :key="current.resource.slug"
+        :files="current.resource.attachments"
+        :lang="current.lang"
+        expanded
+      />
       <ResourceAside
         v-if="current"
         :translation="current.translation"

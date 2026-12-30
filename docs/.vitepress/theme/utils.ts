@@ -1,5 +1,10 @@
 export type Lang = 'zh' | 'en';
 
+export function attachmentType(name: string) {
+  const ext = /\.([a-z0-9]{1,8})$/i.exec(name)?.[1].toUpperCase();
+  return ext === 'PPTX' ? 'PPT' : ext || 'FILE';
+}
+
 export function normalizeLang(value: string | undefined): Lang {
   return value && value.toLowerCase().startsWith('en') ? 'en' : 'zh';
 }

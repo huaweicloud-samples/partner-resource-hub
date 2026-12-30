@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { withBase } from 'vitepress';
+import ResourceAttachments from './ResourceAttachments.vue';
 import { RESOURCE_ICONS, categoryName, formatDate, type Lang } from '../utils';
 
 const props = defineProps<{
@@ -82,6 +83,12 @@ const categoryLabel = computed(() => categoryName(props.resource.categoryName, p
       </ul>
     </div>
 
+    <ResourceAttachments
+      v-if="resource.attachments.length"
+      :key="resource.slug"
+      :files="resource.attachments"
+      :lang="lang"
+    />
     <div v-if="translation.link" class="prh-official-link">
       <a
         class="prh-btn prh-btn-primary"
