@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { useData } from 'vitepress';
-import { withBase } from 'vitepress';
+import { useData, withBase } from 'vitepress';
+import { Activity, ArrowLeftRight, Database, Grid2X2, LayoutGrid, Network, ShieldCheck, Wallet } from '@lucide/vue';
 import { data as contentData } from '../../data/resources.data';
 import WorldConnections from './WorldConnections.vue';
 import {
@@ -38,10 +38,12 @@ const texts = computed(() =>
         resourcesKicker: 'Latest Articles',
         resourcesTitle: '精选资源',
         resourcesDesc: '按分类筛选，或直接搜索关键词，快速找到你需要的资源文档。',
-        searchPlaceholder: '搜索资源、标签…',
+        searchPlaceholder: '搜索资源…',
         searchAria: '搜索资源',
         filterAria: '资源分类筛选',
         all: '全部',
+        domains: '技术领域',
+        allTools: '全部工具',
         filterCount: (n: number) => `${n} 篇资源`,
         statusEmpty: '没有匹配的资源',
         statusCount: (n: number) => `共 ${n} 篇资源`,
@@ -93,10 +95,12 @@ const texts = computed(() =>
         resourcesKicker: 'Latest Articles',
         resourcesTitle: 'Featured Resources',
         resourcesDesc: 'Filter by category or search keywords to quickly find the resource you need.',
-        searchPlaceholder: 'Search resources, tags…',
+        searchPlaceholder: 'Search resources…',
         searchAria: 'Search resources',
         filterAria: 'Filter resources by category',
         all: 'All',
+        domains: 'Technical domain',
+        allTools: 'All tools',
         filterCount: (n: number) => `${n} ${n === 1 ? 'resource' : 'resources'}`,
         statusEmpty: 'No matching resources',
         statusCount: (n: number) => `${n} ${n === 1 ? 'resource' : 'resources'}`,
@@ -141,7 +145,9 @@ const filters = computed(() => [
   })),
 ]);
 
-const filter = ref<'all' | string>('all');
+const filter = ref('all');
+const domain = ref('');
+const toolsOnly = computed(() => filter.value === 'tool');
 const query = ref('');
 const searchInput = ref<HTMLInputElement | null>(null);
 const results = ref<HTMLElement | null>(null);
@@ -160,21 +166,44 @@ function attachmentTypes(files: { name: string }[] = []) {
   return [...new Set(files.map(file => attachmentType(file.name)))];
 }
 
+function toolLabel(resource: any) {
+  return contentData.domains.find(d => d.id === resource.domain)?.[lang.value];
+}
+
+function cardTitle(resource: any) {
+  const title = tr(resource).title;
+  return toolsOnly.value && resource.format === 'skill'
+    ? title.replace(/^Skill\s*[:：]\s*|\s*Skill$/gi, '')
+    : title;
+}
+
+const tools = computed(() => resources.value.filter(r => r.category === 'tool'));
+const domainIcons: Record<string, typeof LayoutGrid> = {
+  '': LayoutGrid, data: Database, deployment: ArrowLeftRight, operations: Activity,
+  cost: Wallet, network: Network, security: ShieldCheck,
+};
+const shortDomains: Record<string, string> = {
+  data: 'Data & DB', deployment: 'Migration', operations: 'Ops', cost: 'Cost', network: 'Network',
+};
+const domainOptions = computed(() => [
+  { id: '', label: texts.value.allTools, shortLabel: undefined, count: tools.value.length },
+  ...contentData.domains.map(d => ({
+    id: d.id, label: d[lang.value], shortLabel: lang.value === 'en' ? shortDomains[d.id] : undefined,
+    count: tools.value.filter(r => r.domain === d.id).length,
+  })).filter(d => d.count),
+]);
+
 const visible = computed(() => {
-  const q = query.value.trim().toLowerCase();
+  const words = query.value.trim().toLowerCase().split(/\s+/);
   return resources.value.filter((r: any) => {
     if (filter.value !== 'all' && r.category !== filter.value) return false;
-    if (!q) return true;
-    const t = tr(r);
-    const haystack = [
-      t.title,
-      t.excerpt,
-      categoryName(r.categoryName, lang.value),
-      ...(t.tags || []),
-    ]
-      .join(' ')
-      .toLowerCase();
-    return haystack.includes(q);
+    if (domain.value && r.domain !== domain.value) return false;
+    if (!words[0]) return true;
+    const { zh, en } = r.translations;
+    const haystack = [zh.title, en.title, zh.excerpt, en.excerpt,
+      r.categoryName.zh, r.categoryName.en, toolLabel(r), ...r.attachments.map((f: any) => f.name),
+    ].join(' ').toLowerCase();
+    return words.every(word => haystack.includes(word));
   });
 });
 
@@ -268,22 +297,34 @@ const statusText = computed(() => {
 
 function selectFilter(id: string) {
   filter.value = id;
+  domain.value = '';
+  restartResults();
+}
+
+function restartResults() {
   page.value = 1;
   updateUrl();
 }
 
-watch(query, () => {
-  page.value = 1;
-  updateUrl();
-});
+function selectDomain(id: string) {
+  domain.value = id;
+  restartResults();
+}
 
 function updateUrl() {
   try {
     const url = new URL(window.location.href);
-    if (filter.value === 'all') url.searchParams.delete('category');
-    else url.searchParams.set('category', filter.value);
-    if (page.value > 1 && !query.value.trim()) url.searchParams.set('page', String(page.value));
-    else url.searchParams.delete('page');
+    const params = {
+      category: filter.value === 'all' ? '' : filter.value,
+      domain: domain.value, q: query.value.trim(),
+      page: page.value > 1 ? String(page.value) : '',
+    };
+    url.searchParams.delete('format');
+    url.searchParams.delete('tag');
+    for (const [name, value] of Object.entries(params)) {
+      if (value) url.searchParams.set(name, value);
+      else url.searchParams.delete(name);
+    }
     window.history.replaceState(window.history.state, '', url);
   } catch {}
 }
@@ -299,7 +340,7 @@ async function goToPage(n: number) {
 
 function resetFilters() {
   query.value = '';
-  selectFilter('all');
+  selectFilter(filter.value);
 }
 
 function onKeydown(event: KeyboardEvent) {
@@ -339,11 +380,15 @@ onMounted(() => {
     if (category && categories.value.some((c: any) => c.id === category)) {
       filter.value = category;
     }
+    if (toolsOnly.value) {
+      domain.value = domainOptions.value.find(d => d.id === params.get('domain'))?.id || '';
+    }
+    query.value = params.get('q') || '';
     const requestedPage = Number(params.get('page'));
     if (Number.isInteger(requestedPage) && requestedPage > 1) {
       page.value = Math.min(requestedPage, Math.max(1, pageCount.value));
     }
-    if (params.has('page')) updateUrl();
+    if (params.size) updateUrl();
   } catch {}
   window.addEventListener('keydown', onKeydown);
 });
@@ -436,6 +481,7 @@ onBeforeUnmount(() => {
             <input
               ref="searchInput"
               v-model="query"
+              @input="restartResults"
               type="search"
               :placeholder="texts.searchPlaceholder"
               :aria-label="texts.searchAria"
@@ -471,6 +517,19 @@ onBeforeUnmount(() => {
           </button>
         </div>
 
+        <div v-if="toolsOnly" class="prh-domains" role="group" :aria-label="texts.domains">
+          <button v-for="d in domainOptions" :key="d.id" type="button"
+            :aria-pressed="domain === d.id" :aria-label="d.label + ' ' + texts.filterCount(d.count)"
+            @click="selectDomain(d.id)">
+            <component :is="domainIcons[d.id] ?? Grid2X2" :size="16" aria-hidden="true" />
+            <span class="prh-domain-label">
+              <span :class="{ 'prh-full-domain': d.shortLabel }">{{ d.label }}</span>
+              <span v-if="d.shortLabel" class="prh-short-domain">{{ d.shortLabel }}</span>
+              <span class="prh-domain-count">{{ d.count }}</span>
+            </span>
+          </button>
+        </div>
+
         <p ref="results" class="prh-result-status" tabindex="-1" aria-live="polite">{{ statusText }}</p>
 
         <div v-if="visible.length" ref="cardGrid" class="prh-card-grid">
@@ -481,7 +540,10 @@ onBeforeUnmount(() => {
             :data-category="resource.category"
           >
             <div class="prh-card-top">
-              <span class="prh-card-icon" :class="`prh-icon-${resource.category}`" aria-hidden="true" v-html="RESOURCE_ICONS[resource.category] || RESOURCE_ICONS.tool"></span>
+              <div class="prh-card-domain">
+                <span class="prh-card-icon" :class="`prh-icon-${resource.category}`" aria-hidden="true" v-html="RESOURCE_ICONS[resource.category] || RESOURCE_ICONS.tool"></span>
+                <span v-if="toolsOnly">{{ toolLabel(resource) }}</span>
+              </div>
               <div class="prh-card-badges">
                 <template v-if="resource.attachments?.length">
                   <span class="visually-hidden">{{ texts.attachments }}</span>
@@ -489,12 +551,12 @@ onBeforeUnmount(() => {
                     class="prh-file-type" :data-type="type">{{ type }}</span>
                 </template>
                 <span class="prh-badge" :class="`prh-badge-${resource.category}`">
-                  {{ categoryName(resource.categoryName, lang) }}
+                  {{ toolsOnly ? contentData.formats.find(f => f.id === resource.format)?.[lang] : categoryName(resource.categoryName, lang) }}
                 </span>
               </div>
             </div>
             <h3>
-              <a :href="cardLink(resource)">{{ tr(resource).title }}</a>
+              <a :href="cardLink(resource)">{{ cardTitle(resource) }}</a>
             </h3>
             <p>{{ tr(resource).excerpt }}</p>
             <ul class="prh-tags">

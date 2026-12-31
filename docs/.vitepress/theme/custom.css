@@ -579,12 +579,115 @@
   }
 }
 
+.prh-domains {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.prh-domains button {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 4px;
+  border-radius: 7px;
+  color: var(--prh-ink-soft);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.prh-domain-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.prh-domains button:not([aria-pressed=true]) svg,
+.prh-domains button:not([aria-pressed=true]) .prh-domain-count {
+  color: var(--prh-muted);
+}
+
+.prh-domain-count {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.prh-domains button:hover {
+  background: var(--prh-bg-elevated);
+  color: var(--prh-ink);
+}
+
+.prh-domains button[aria-pressed=true] {
+  background: var(--prh-brand-soft);
+  color: var(--prh-brand);
+}
+
+.prh-domains button:focus-visible {
+  outline: 2px solid var(--prh-brand);
+  outline-offset: 1px;
+}
+
+.prh-short-domain { display: none; }
+
+@media (max-width: 1140px) {
+  .prh-short-domain { display: inline; }
+  .prh-full-domain { display: none; }
+}
+
+@media (max-width: 900px) {
+  .prh-domains {
+    margin-top: 12px;
+    gap: 6px;
+  }
+
+  .prh-domains button {
+    flex: 1 0 calc(25% - 6px);
+    min-height: 42px;
+    padding: 0;
+    font-size: 13px;
+  }
+
+  .prh-domains:has(> :nth-child(7):last-child) button:nth-child(-n+3) {
+    flex-basis: calc(33.333% - 6px);
+  }
+}
+
+@media (max-width: 540px) {
+  .prh-domains button {
+    flex-direction: column;
+    min-height: 58px;
+    gap: 4px;
+  }
+  .prh-domain-label { gap: 4px; }
+  .prh-domain-count { font-size: 11px; }
+}
+
+@media (max-width: 359px) {
+  .prh-domains button { font-size: 12px; }
+}
+
 .prh-result-status {
   overflow-wrap: anywhere;
   margin: 22px 0 0;
   scroll-margin-top: calc(var(--vp-nav-height) + 92px);
   font-size: 13.5px;
   color: var(--prh-muted);
+}
+
+.prh-domains + .prh-result-status {
+  margin-top: 16px;
+  scroll-margin-top: calc(var(--vp-nav-height) + 144px);
+}
+
+@media (max-width: 900px) {
+  .prh-domains + .prh-result-status {
+    scroll-margin-top: calc(var(--vp-nav-height) + 234px);
+  }
 }
 
 .prh-pagination {
@@ -717,7 +820,7 @@
 }
 
 .prh-more-tags button:hover,
-.prh-tag-dialog button {
+.prh-tag-dialog form button {
   color: var(--prh-brand);
   background: var(--prh-brand-soft);
 }
@@ -747,7 +850,7 @@
   text-align: right;
 }
 
-.prh-tag-dialog button {
+.prh-tag-dialog form button {
   padding: 5px 14px;
   border-radius: 6px;
   font-size: 14px;
@@ -777,6 +880,16 @@
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 18px;
+}
+
+.prh-card-domain {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--prh-ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .prh-card-badges {
